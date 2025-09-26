@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown to Sink OS Launch date</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);
+      color: #00ffe0;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #countdown {
+      text-align: center;
+    }
+
+    .time {
+      font-size: 12vw;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 20px #00ffe0;
+    }
+
+    .label {
+      font-size: 2vw;
+      color: #ccc;
+      margin-top: 20px;
+      text-shadow: 0 0 10px #444;
+    }
+  </style>
+</head>
+<body>
+  <div id="countdown">
+    <div class="time" id="timer">--:--:--:--</div>
+    <div class="label">Countdown to Sink OS Launch date. November 4, 2025 – 17:40 AEST</div>
+  </div>
+
+  <script>
+    function updateCountdown() {
+      const target = new Date('2025-11-04T17:40:00+10:00'); // AEST is UTC+10
+      const now = new Date();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").textContent = "00:00:00:00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      const format = (num) => String(num).padStart(2, '0');
+      document.getElementById("timer").textContent =
+        `${format(days)}:${format(hours)}:${format(minutes)}:${format(seconds)}`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
